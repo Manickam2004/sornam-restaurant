@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SORNAM - Order delicious food online">
+<title>SORNAM | Online Food Ordering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">FRESHLY PREPARED • QUICK DELIVERY • MADE WITH LOVE &nbsp; | &nbsp; Free delivery on orders above ₹499</div>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">SOR<span>NAM.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="navlinks" id="navLinks">
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#offers">Offers</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-outline cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+      <button class="btn btn-dark admin-open" onclick="openAdmin()">Admin</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Good food. Good mood.</div>
+      <h1>Delicious food,<br><span>delivered</span> to you.</h1>
+      <p>Discover your favourites, explore something new, and enjoy freshly prepared meals from our kitchen to your doorstep.</p>
+      <div class="hero-buttons"><a class="btn btn-primary" href="#menu">Explore Menu ↗</a><button class="btn btn-outline" onclick="openOrders()">Track My Order</button></div>
+      <div class="hero-note"><span>⭐ <b>4.8/5</b> Customer rating</span><span>🕒 <b>25–40 min</b> Delivery</span><span>🥬 Fresh ingredients</span></div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Delicious burger and fries">
+      <div class="floating-tag">🔥 Customer favourite <span> • Fresh daily</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="eyebrow">Explore our menu</div><h2>Find your next favourite.</h2><p>Freshly made dishes, carefully selected for you.</p></div>
+      <div style="font-size:13px;color:#777">Menu items: <b id="menuCount">0</b></div>
+    </div>
+    <div class="category-row" id="categories"></div>
+    <div class="filters">
+      <div class="searchbox"><input id="searchInput" type="search" placeholder="Search for biryani, pizza, dosa..." aria-label="Search food"></div>
+      <select class="filter-select" id="typeFilter"><option value="all">All food types</option><option value="veg">Veg only</option><option value="nonveg">Non-veg only</option></select>
+      <select class="filter-select" id="sortFilter"><option value="default">Sort: Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Top rated</option></select>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+</section>
+
+<section class="section section-soft" id="offers">
+  <div class="container">
+    <div class="promo">
+      <div><div class="eyebrow" style="color:#ff9b70">A little treat for you</div><h2>Get 10% off your order.</h2><p>Use this coupon at checkout. Valid on orders above ₹299.</p></div>
+      <div class="promo-code">FOOD10</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85" alt="Restaurant kitchen">
+    <div><div class="eyebrow">Our story</div><h2>Made fresh.<br>Served with love.</h2><p>At SORNAM, we believe great food brings people together. Our kitchen focuses on fresh ingredients, thoughtful preparation and flavours you'll want to come back for.</p><div class="info-points"><span>✓ Fresh ingredients</span><span>✓ Quality checked</span><span>✓ Made to order</span></div></div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div><a class="logo" href="#home" style="color:#fff">SOR<span>NAM.</span></a><p style="margin-top:13px;max-width:310px">Your favourite meals, made fresh and delivered with care. Order something delicious today.</p></div>
+      <div><h3>Quick links</h3><a href="#menu">Our Menu</a><a href="#offers">Special Offers</a><a href="#" onclick="openOrders();return false">My Orders</a></div>
+      <div><h3>Contact us</h3><p>📍 Chennai, Tamil Nadu</p><p style="margin-top:8px">☎ +91 84899 06532</p><p style="margin-top:8px">✉ manickamlunix@gmail.com</p></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> SORNAM. College project demonstration website.</div>
+  </div>
+</footer>
+
+<!-- Cart modal -->
+<div class="modal-backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')">
+ <div class="modal">
+  <div class="modal-head"><h2>Your Cart 🛒</h2><button class="close-btn" onclick="closeModal('cartModal')">×</button></div>
+  <div id="cartContent"></div>
+ </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal-backdrop" id="checkoutModal" onclick="backdropClose(event,'checkoutModal')">
+ <div class="modal">
+  <div class="modal-head"><h2>Checkout</h2><button class="close-btn" onclick="closeModal('checkoutModal')">×</button></div>
+  <div id="checkoutSummary"></div>
+  <form id="checkoutForm">
+   <div class="field-grid">
+    <div class="field"><label for="custName">Full name *</label><input id="custName" required placeholder="Your name"></div>
+    <div class="field"><label for="custPhone">Mobile number *</label><input id="custPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></div>
+    <div class="field full"><label for="custAddress">Delivery address *</label><textarea id="custAddress" required placeholder="Door no, street, area, city, pincode"></textarea></div>
+    <div class="field"><label for="custEmail">Email address *</label><input id="custEmail" type="email" required placeholder="you@example.com"></div>
+    <div class="field"><label for="orderNote">Order note (optional)</label><input id="orderNote" placeholder="Less spicy, no onion..."></div>
+   </div>
+   <div class="field"><label>Order type</label><div class="radio-row"><label><input type="radio" name="orderType" value="Delivery" checked> Delivery</label><label><input type="radio" name="orderType" value="Takeaway"> Takeaway</label><label><input type="radio" name="orderType" value="Dine-in"> Dine-in</label></div></div>
+   <div class="field"><label>Payment method</label><div class="radio-row"><label><input type="radio" name="payment" value="Cash on Delivery" checked onchange="toggleOnlinePayment()"> Cash on Delivery</label><label><input type="radio" name="payment" value="Pay at Restaurant" onchange="toggleOnlinePayment()"> Pay at Restaurant</label><label><input type="radio" name="payment" value="Online UPI" onchange="toggleOnlinePayment()"> Online Payment (UPI)</label></div></div>
+   <div id="onlinePaymentBox" class="online-payment" style="display:none">
+    <h3>Scan & Pay with any UPI app</h3>
+    <p>Amount to pay: <strong id="upiAmount">₹0</strong></p>
+    <img id="upiQr" alt="UPI payment QR code" width="230" height="230">
+    <p class="upi-id">UPI ID: <strong>manickamlunix@okaxis</strong></p>
+    <p class="upi-help">Open Google Pay, PhonePe, Paytm or another UPI app and scan this QR code. Confirm the amount before paying.</p>
+    <label class="paid-check"><input type="checkbox" id="upiPaid"> I have completed the UPI payment</label>
+   </div>
+   <div class="notice">Online UPI QR is generated for the order amount. This demo cannot automatically verify whether payment was received.</div>
+   <button class="btn btn-primary" style="width:100%" type="submit">Place Order • <span id="checkoutTotal">₹0</span></button>
+  </form>
+ </div>
+</div>
+
+<!-- Orders modal -->
+<div class="modal-backdrop" id="ordersModal" onclick="backdropClose(event,'ordersModal')">
+ <div class="modal">
+  <div class="modal-head"><h2>My Orders</h2><button class="close-btn" onclick="closeModal('ordersModal')">×</button></div>
+  <div id="ordersContent"></div>
+ </div>
+</div>
+
+<!-- Admin modal -->
+<div class="modal-backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')">
+ <div class="modal wide">
+  <div class="modal-head"><div><div class="eyebrow">Restaurant management</div><h2>Admin Dashboard</h2></div><button class="close-btn" onclick="closeModal('adminModal')">×</button></div>
+  <div class="notice">Demo admin panel. For a real deployed system, protect admin access with a server-side login and database security rules.</div>
+  <div class="admin-stats" id="adminStats"></div>
+  <div class="admin-tabs"><button class="admin-tab active" data-tab="orders" onclick="setAdminTab('orders')">Orders</button><button class="admin-tab" data-tab="foods" onclick="setAdminTab('foods')">Food menu</button><button class="admin-tab" data-tab="add" onclick="setAdminTab('add')">Add food</button></div>
+  <div id="adminPanel"></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
